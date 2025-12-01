@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Security Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="top-ribbon">
+        <div class="ribbon-left">HEALTHCARE SECURITY SYSTEM v1.0</div>
+        <div class="ribbon-right" id="systemStatusRibbon">SYSTEM OFFLINE</div>
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <h1>NO BREACHES.<br>ONLY BOLD MOVES</h1>
+            <p class="hero-subtitle">
+                AI-POWERED AUTONOMOUS AGENTS PROTECTING YOUR HEALTHCARE DATA 
+                FROM RANSOMWARE AND DATA LEAKS IN REAL-TIME.
+            </p>
+            <div class="hero-controls">
+                <button class="btn btn-primary" onclick="startSystem()">START MONITORING</button>
+                <button class="btn btn-secondary" onclick="stopSystem()">STOP SYSTEM</button>
+            </div>
+        </section>
+
+        <section class="visual-section">
+            <div class="globe-container">
+                <div class="globe"></div>
+                <div class="globe-ring"></div>
+                <div class="pulse-dot"></div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">ACTIVE THREATS</div>
+                <div class="stat-value" id="activeThreats">0</div>
+                <div class="stat-subtitle">CURRENTLY DETECTED</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">SECURITY ALERTS</div>
+                <div class="stat-value" id="totalIncidents">0</div>
+                <div class="stat-subtitle">INCIDENTS BLOCKED</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">PROTECTED ASSETS</div>
+                <div class="stat-value" id="filesMonitored">0</div>
+                <div class="stat-subtitle">FILES MONITORED</div>
+            </div>
+        </section>
+
+        <section class="mission-vision">
+            <div class="mission-box">
+                <div class="box-header">/ MISSION</div>
+                <h3>OUR MISSION IS TO PROVIDE</h3>
+                <p>Advanced AI-powered cybersecurity solutions that autonomously detect, 
+                   prevent, and neutralize ransomware attacks and data breaches in 
+                   healthcare environments before they can cause damage.</p>
+                <div class="tech-tags">
+                    <span>DEEP LEARNING</span>
+                    <span>ANOMALY DETECTION</span>
+                    <span>REAL-TIME MONITORING</span>
+                </div>
+            </div>
+
+            <div class="mission-box">
+                <div class="box-header">/ VISION</div>
+                <h3>OUR VISION IS TO BE A LEADER</h3>
+                <p>We envision a future where healthcare data remains inviolable, 
+                   protected by intelligent autonomous agents that adapt and evolve 
+                   faster than any threat, ensuring patient privacy and institutional trust.</p>
+                <div class="tech-tags">
+                    <span>ZERO-TRUST ARCHITECTURE</span>
+                    <span>PREDICTIVE DEFENSE</span>
+                    <span>AUTONOMOUS RESPONSE</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-section">
+            <h2 class="section-title">/ REAL-TIME THREAT ANALYTICS</h2>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <div class="chart-header">FILE ENTROPY ANALYSIS</div>
+                    <canvas id="entropyChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-header">SYSTEM CPU UTILIZATION</div>
+                    <canvas id="cpuChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <div class="chart-header">FILE OPERATIONS TRACKING</div>
+                    <canvas id="operationsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="alerts-section">
+            <div class="section-header">
+                <h2 class="section-title">/ SECURITY ALERTS FEED</h2>
+                <div class="alert-count">
+                    <span id="alertCount">0</span> ALERTS
+                </div>
+            </div>
+            <div class="alerts-container" id="alertsList">
+                <div class="no-alerts">
+                    <div class="no-alerts-icon">[ ]</div>
+                    <p>NO THREATS DETECTED</p>
+                    <p class="no-alerts-sub">System monitoring active. All systems nominal.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testing-panel">
+            <h2 class="section-title">/ THREAT SIMULATION TESTING</h2>
+            <div class="test-controls">
+                <button class="btn btn-test" onclick="simulateRansomware()">
+                    <span class="btn-icon">[R]</span>
+                    SIMULATE RANSOMWARE ATTACK
+                </button>
+                <button class="btn btn-test" onclick="simulateDataLeak()">
+                    <span class="btn-icon">[D]</span>
+                    SIMULATE DATA BREACH
+                </button>
+                <button class="btn btn-test" onclick="clearAlerts()">
+                    <span class="btn-icon">[X]</span>
+                    CLEAR ALERT LOG
+                </button>
+            </div>
+        </section>
+
+        <section class="agents-status">
+            <h2 class="section-title">/ AUTONOMOUS AGENTS STATUS</h2>
+            <div class="agents-grid">
+                <div class="agent-card" id="agentA">
+                    <div class="agent-status-dot"></div>
+                    <div class="agent-name">AGENT A</div>
+                    <div class="agent-role">BREACH DEFENSE</div>
+                    <div class="agent-description">
+                        Ransomware detection using neural network analysis of file behavior, 
+                        entropy patterns, and system anomalies.
+                    </div>
+                    <div class="agent-metrics">
+                        <div class="metric">
+                            <span class="metric-label">THREATS BLOCKED</span>
+                            <span class="metric-value" id="agentAThreats">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agent-card" id="agentB">
+                    <div class="agent-status-dot"></div>
+                    <div class="agent-name">AGENT B</div>
+                    <div class="agent-role">DATA LEAK PREVENTION</div>
+                    <div class="agent-description">
+                        Multi-model approach combining anomaly detection and classification 
+                        to prevent unauthorized data exfiltration.
+                    </div>
+                    <div class="agent-metrics">
+                        <div class="metric">
+                            <span class="metric-label">LEAKS PREVENTED</span>
+                            <span class="metric-value" id="agentBLeaks">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SYSTEM CAPABILITIES</h4>
+                    <ul>
+                        <li>Real-time threat detection</li>
+                        <li>Autonomous response protocols</li>
+                        <li>Predictive analytics</li>
+                        <li>Zero-day protection</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>TECHNOLOGIES</h4>
+                    <ul>
+                        <li>TensorFlow Neural Networks</li>
+                        <li>Scikit-learn ML Models</li>
+                        <li>Real-time WebSocket Streaming</li>
+                        <li>Behavioral Analysis Engine</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>COMPLIANCE</h4>
+                    <ul>
+                        <li>HIPAA Compliant</li>
+                        <li>GDPR Ready</li>
+                        <li>ISO 27001 Standards</li>
+                        <li>SOC 2 Type II</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 HEALTHCARE SECURITY SYSTEM | PROTECTING PATIENT DATA WITH AI</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="notificationContainer"></div>
+
+    <div class="fab-container">
+        <button class="fab" onclick="scrollToTop()" title="Back to top">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 15V5M10 5L5 10M10 5L15 10" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
+        <button class="fab" onclick="toggleFullscreen()" title="Fullscreen">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M3 3H8M3 3V8M3 3L8 8M17 3H12M17 3V8M17 3L12 8M3 17H8M3 17V12M3 17L8 12M17 17H12M17 17V12M17 17L12 12" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
